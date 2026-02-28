@@ -1,0 +1,128 @@
+<!Doctype html>
+<html lang="ru">  
+  <head>  
+    <meta charset="UTF-8" />  
+    <title>ExtraLessons.uz — Репетиторы</title>  
+    <link rel="stylesheet" href="./style.css" />  
+  </head>  
+  <body>  
+    <header class="header">  
+      <div class="container header-inner">  
+        <h1 class="logo">ExtraLessons<span>.uz</span></h1>  
+      <nav>
+    <a href="#sub">Популярные</a>
+    <a href="#howw">Репетиторы</a>
+    <a href="#sear" class="btn">Найти репетитора</a>
+    <a href="admin.html" class="btn" ...>Панель админа</a>
+</nav>
+      </div>  
+    </header>  <section class="hero">  
+  <div class="container hero-inner">  
+    <div>  
+      <h2>Найди своего репетитора<br />по любому предмету</h2>  
+      <p>Математика, английский, русский, химия, биология и другие</p>  
+      <button class="btn big">Начать поиск</button>  
+    </div>  
+    <img  
+      src="img/file_7203967-removebg-preview.png"  
+      alt="education"  
+    />  
+  </div>  
+</section>  
+
+<section id="sub" class="subjects">  
+  <div class="container">  
+    <h3>Популярные предметы</h3>  
+
+    <div class="subjects-cards">   
+  <div class="subject-card" data-info="Алгебра, геометрия, подготовка к ДТМ и ЕГЭ">   
+    <div class="subject-img">📐</div>   
+    <h4>Математика</h4>   
+  </div>   
+
+  <div class="subject-card" data-info="IELTS, CEFR, грамматика и разговорная практика">   
+    <div class="subject-img">🌐</div>   
+    <h4>Английский</h4>   
+  </div>   
+
+  <div class="subject-card" data-info="Орфография, пунктуация, литература и подготовка к экзаменам">   
+    <div class="subject-img">📖</div>   
+    <h4>Русский</h4>   
+  </div>   
+
+  <div class="subject-card" data-info="Органическая и неорганическая химия, опыты и формулы">   
+    <div class="subject-img">⚗️</div>   
+    <h4>Химия</h4>   
+  </div>   
+
+  <div class="subject-card" data-info="Анатомия, ботаника, зоология и генетика">   
+    <div class="subject-img">🧬</div>   
+    <h4>Биология</h4>   
+  </div>   
+
+  <div class="subject-card" data-info="Механика, оптика, термодинамика и решение задач">   
+    <div class="subject-img">⚡️</div>   
+    <h4>Физика</h4>   
+  </div>   
+</div>
+   
+  </div>  
+</section>  
+
+<section id="howw" class="how">  
+  <div class="container">  
+    <h3>Как это работает</h3>  
+    <div class="steps">  
+      <div class="step">  
+        <h4>1. Выбор предмета</h4>  
+        <p>Выбираете нужный предмет и уровень</p>  
+      </div>  
+      <div class="step">  
+        <h4>2. Репетитор</h4>  
+        <p>Смотрите анкеты и цены</p>  
+      </div>  
+      <div class="step">  
+        <h4>3. Занятие</h4>  
+        <p>Традиционные офлайн уроки</p>  
+      </div>  
+    </div>  
+  </div>  
+</section>  
+
+<section id="sear" class="search full-section">  
+  <div class="container">  
+    <h3>Поиск репетитора</h3>  
+
+    <select id="subjectSelect">  
+      <option value="all">Все предметы</option>  
+      <option value="math">Математика</option>  
+      <option value="english">Английский</option>  
+      <option value="russian">Русский</option>  
+      <option value="chemistry">Химия</option>  
+      <option value="biology">Биология</option>  
+      <option value="physics">Физика</option>  
+    </select>  
+
+    <div id="tutors" class="tutors"></div>  
+  </div>  
+</section>  
+<div id="info-overlay" class="info-overlay"></div>
+<script src="script.js"></script>  
+
+<footer class="footer">  
+  <div class="container footer-inner">  
+    <p>© 2026 ExtraLessons.uz</p>  
+    <p>Поиск репетиторов по всему Узбекистану  <br>Вы можете связаться с нами <br>+998 50 580 14-90</p>  
+  </div>  
+</footer>
+
+   <div id="subject-modal" class="subject-modal">
+    <div class="modal-content">
+        <h2 id="modal-title"></h2>
+        <div id="modal-description"></div>
+        <p style="margin-top: 20px; color: #666; font-size: 14px;">(Кликните в любом месте, чтобы закрыть)</p>
+    </div>
+</div>
+
+  </body>  
+</html>

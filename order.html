@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформить заявку</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .apply-box { max-width: 500px; margin: 50px auto; padding: 30px; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); font-family: sans-serif; }
+        .tutor-info-block { background: #f4f0ff; padding: 20px; border-radius: 15px; margin-bottom: 25px; border-left: 5px solid #1b4a77; }
+        form input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; }
+        .error-msg { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="apply-box">
+        <div id="tutor-data-container" class="tutor-info-block">
+            <p>Загрузка данных репетитора...</p>
+        </div>
+
+        <form id="main-order-form">
+            <h3 style="margin-bottom: 10px;">Ваши контакты:</h3>
+            <input type="text" placeholder="Ваше имя" required>
+            <input type="tel" placeholder="Ваш номер телефона" required>
+            <button type="submit" class="btn" style="width: 100%; margin-top: 10px; background: #1b4a77; color: #fff; border: none; padding: 15px; border-radius: 10px; cursor: pointer;">
+                Отправить заявку
+            </button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="index.html" style="color: #1b4a77; text-decoration: none;">← Вернуться к списку</a>
+        </p>
+    </div>
+</div>
+
+<script>
+    const orderForm = document.getElementById('main-order-form');
+
+    if (orderForm) {
+        orderForm.onsubmit = (e) => {
+            e.preventDefault(); 
+
+            // 1. Показываем наше красивое зеленое уведомление
+            const alertBox = document.getElementById('custom-alert');
+            alertBox.style.display = 'block';
+
+            // 2. Ждем 2 секунды и переходим на главную
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        };
+    }
+
+    // Код отображения данных репетитора (оставляем)
+    const params = new URLSearchParams(window.location.search);
+    const tutorId = params.get('id');
+    const allTutors = JSON.parse(localStorage.getItem('tutorsData')) || [];
+    const found = allTutors.find(t => t.id == tutorId);
+    const infoBox = document.getElementById('tutor-data-container');
+    
+    if (found && infoBox) {
+        infoBox.innerHTML = `
+            <h2 style="margin:0; color:#1b4a77;">${found.name}</h2>
+            <p><strong>Предмет:</strong> ${found.subject}</p>
+            <p><strong>Цена:</strong> ${found.price}</p>
+        `;
+    }
+</script>
+
+<div id="custom-alert" style="display: none; position: fixed; top: 20px; right: 20px; background: #22c55e; color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; font-family: sans-serif; animation: slideIn 0.5s ease;">
+    ✅ Заявка отправлена!
+</div>
+
+<style>
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+</style>
+
+</body>
+</html>

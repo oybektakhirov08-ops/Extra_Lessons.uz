@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель управления - Репетиторы</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Дополнительные стили для страницы админа */
+        .admin-header { background: #1b4a77; color: #fff; padding: 20px 0; margin-bottom: 30px; }
+        .admin-header a { color: #fff; text-decoration: none; font-weight: bold; }
+        
+        
+        .admin-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 2px dashed rgba(16, 185, 129, 0.3);
+        }
+        
+        .admin-form { display: flex; flex-wrap: wrap; gap: 15px; }
+        .admin-form input, .admin-form select {
+            padding: 12px; border-radius: 10px; border: 1px solid #ddd; flex: 1; min-width: 200px;
+        }
+        
+        .tutor { 
+            background: #fff; padding: 20px; border-radius: 15px; 
+            text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            opacity: 0; transform: translateY(10px); transition: 0.3s;
+        }
+        .tutor.show { opacity: 1; transform: translateY(0); }
+        
+        .delete-btn {
+            background: #ff4d4d; color: white; border: none; padding: 8px 15px;
+            border-radius: 10px; cursor: pointer; margin-top: 15px; width: 100%;
+        }
+        .delete-btn:hover { background: #cc0000; }
+    </style>
+</head>
+<body>
+
+<div class="admin-header">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>Панель Администратора</h2>
+        <a href="index.html">← На главную</a>
+    </div>
+</div>
+
+<div class="container">
+ <div class="admin-section">
+    <h3>Добавить нового репетитора</h3>
+    <div class="admin-form">
+        <input type="text" id="admin-name" placeholder="Имя репетитора">
+        <input type="number" id="admin-age" placeholder="Возраст (лет)">
+        <input type="text" id="admin-experience" placeholder="Опыт работы (например: 5 лет)">
+        
+        <select id="admin-subject">
+            <option value="Математика">Математика</option>
+            <option value="Английский">Английский</option>
+            <option value="Русский">Русский</option>
+            <option value="Физика">Физика</option>
+            <option value="Химия">Химия</option>
+            <option value="Биология">Биология</option>
+        </select>
+        <input type="text" id="admin-price" placeholder="Цена (например: 90 000 сум)">
+        <button id="add-tutor-btn" class="btn" onclick="addNewTutor()">Добавить профиль</button>
+    </div>
+</div>
+
+    <h3 style="margin: 40px 0 20px;">Текущие репетиторы на сайте:</h3>
+    <div id="tutors" class="tutors">
+        </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
